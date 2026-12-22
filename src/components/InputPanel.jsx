@@ -55,32 +55,32 @@ function InputPanel({ selectedState, states, counties, countyRequired, onCalcula
   }, [counties])
 
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target
+    const { id, value, type, checked } = e.target
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : (['num_adults', 'num_children'].includes(name) || type === 'number' ? parseFloat(value) || 0 : value),
+      [id]: type === 'checkbox' ? checked : (['num_adults', 'num_children'].includes(id) || type === 'number' ? parseFloat(value) || 0 : value),
     }))
     if (onInputChange) onInputChange()
   }
 
   const handleIncomeChange = (e) => {
-    const { name, value } = e.target
+    const { id, value } = e.target
     const cleaned = value.replace(/[^0-9]/g, '')
     const num = parseFloat(cleaned) || 0
-    setIncomeDisplay(prev => ({ ...prev, [name]: num === 0 ? '' : formatWithCommas(num) }))
-    setFormData(prev => ({ ...prev, [name]: num }))
+    setIncomeDisplay(prev => ({ ...prev, [id]: num === 0 ? '' : formatWithCommas(num) }))
+    setFormData(prev => ({ ...prev, [id]: num }))
     if (onInputChange) onInputChange()
   }
 
   const handleIncomeBlur = (e) => {
-    const { name } = e.target
-    setIncomeDisplay(prev => ({ ...prev, [name]: formatWithCommas(formData[name]) }))
+    const { id } = e.target
+    setIncomeDisplay(prev => ({ ...prev, [id]: formatWithCommas(formData[id]) }))
   }
 
   const handleIncomeFocus = (e) => {
-    const { name } = e.target
-    const val = formData[name]
-    setIncomeDisplay(prev => ({ ...prev, [name]: val === 0 ? '' : formatWithCommas(val) }))
+    const { id } = e.target
+    const val = formData[id]
+    setIncomeDisplay(prev => ({ ...prev, [id]: val === 0 ? '' : formatWithCommas(val) }))
   }
 
   const handleSubmit = (e) => {
@@ -115,7 +115,6 @@ function InputPanel({ selectedState, states, counties, countyRequired, onCalcula
             <label htmlFor="state">State</label>
             <select
               id="state"
-              name="state"
               value={selectedState}
               onChange={(e) => onStateSelect(e.target.value)}
             >
@@ -129,7 +128,6 @@ function InputPanel({ selectedState, states, counties, countyRequired, onCalcula
             <label htmlFor="county">County</label>
             <select
               id="county"
-              name="county"
               value={formData.county}
               onChange={handleChange}
               disabled={!countyRequired}
@@ -150,7 +148,6 @@ function InputPanel({ selectedState, states, counties, countyRequired, onCalcula
             <label htmlFor="num_adults">Adults</label>
             <select
               id="num_adults"
-              name="num_adults"
               value={formData.num_adults}
               onChange={handleChange}
             >
@@ -164,7 +161,6 @@ function InputPanel({ selectedState, states, counties, countyRequired, onCalcula
             <input
               type="number"
               id="num_children"
-              name="num_children"
               min="0"
               max="7"
               value={formData.num_children}
@@ -182,7 +178,6 @@ function InputPanel({ selectedState, states, counties, countyRequired, onCalcula
               type="text"
               inputMode="numeric"
               id="earned_income"
-              name="earned_income"
               value={incomeDisplay.earned_income}
               onChange={handleIncomeChange}
               onBlur={handleIncomeBlur}
@@ -199,7 +194,6 @@ function InputPanel({ selectedState, states, counties, countyRequired, onCalcula
               type="text"
               inputMode="numeric"
               id="unearned_income"
-              name="unearned_income"
               value={incomeDisplay.unearned_income}
               onChange={handleIncomeChange}
               onBlur={handleIncomeBlur}
